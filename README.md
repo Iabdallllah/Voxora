@@ -49,7 +49,7 @@ The system features a fully voice-based conversational interface where candidate
 
 ### AI and LLM
 
-- **Groq API** - Ultra-fast inference for Llama-3.3-70B-Versatile
+- **Groq API** - Ultra-fast inference for GPT-OSS-20B
 - **Groq Whisper** - Speech-to-Text transcription (whisper-large-v3)
 - **gTTS** - Text-to-Speech synthesis with multi-language support
 

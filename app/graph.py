@@ -8,7 +8,7 @@ from langchain_groq import ChatGroq
 load_dotenv(override=True)
 import os
 print("My current Groq Key starts with:", str(os.environ.get("GROQ_API_KEY"))[:12])
-llm = ChatGroq(model_name="llama-3.3-70b-versatile", temperature=0.3)
+llm = ChatGroq(model_name="openai/gpt-oss-20b", temperature=0.3)
 
 class InterviewState(TypedDict):
     job_description: str
