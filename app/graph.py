@@ -4,7 +4,6 @@ from typing import TypedDict, List, Dict
 from langgraph.graph import StateGraph, END
 from langchain_groq import ChatGroq
 
-# تحميل المتغيرات قبل تشغيل LangChain
 load_dotenv(override=True)
 import os
 print("My current Groq Key starts with:", str(os.environ.get("GROQ_API_KEY"))[:12])
@@ -48,7 +47,6 @@ def interviewer_node(state: InterviewState):
 
     difficulty_prompt = f"The difficulty level is {difficulty.upper()}. Adjust the complexity and depth of your questions accordingly."
 
-    # فصل منطق أول سؤال عن باقي المقابلة
     if ai_msg_count == 0:
         flow_rule = "This is the VERY FIRST message of the interview. Welcome the candidate naturally, briefly introduce the interview, and ask the FIRST question. DO NOT acknowledge any previous input because the candidate hasn't spoken yet. Keep your message natural and moderate in length (around 20-35 words)."
     elif ai_msg_count >= target_questions:
