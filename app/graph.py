@@ -25,7 +25,6 @@ def interviewer_node(state: InterviewState):
     difficulty = state.get("difficulty", "medium")
     length = state.get("length", "medium")
 
-    
     if length == "short":
         target_questions = 4
     elif length == "long":
