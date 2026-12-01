@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 from .graph import interview_app
@@ -63,6 +63,10 @@ def text_to_speech_base64(text: str) -> str:
     tts.write_to_fp(fp)
     fp.seek(0)
     return base64.b64encode(fp.read()).decode('utf-8')
+
+@app.get("/.well-known/verify.txt", response_class=PlainTextResponse)
+async def mirsad_verify():
+    return "mirsad-verify=8emxY6-5ykmflG8qzrGgMHRTPwG1t8Ri"
 
 @app.get("/", response_class=HTMLResponse)
 async def get_live_ui():
